@@ -1,4 +1,3 @@
-from ipkage.backend.app.routers import admin
 from sqlalchemy.orm import Session
 from typing import Optional
 from app.models.notification import Notification
