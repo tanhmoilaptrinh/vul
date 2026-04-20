@@ -11,7 +11,7 @@ logger = logging.getLogger(__name__)
 
 
 class DocumentService:
-    ALLOWED_EXTENSIONS = {".png", ".jpg", ".jpeg"}
+    ALLOWED_EXTENSIONS = None  # All file types allowed
     MAX_FILE_SIZE = 10 * 1024 * 1024  # 10MB
     CACHE_FILE_NAME = "processing_cache.pkl"
 
@@ -74,11 +74,7 @@ class DocumentService:
                     detail="No filename provided",
                 )
 
-            if not cache_file.filename.endswith(".pkl"):
-                raise HTTPException(
-                    status_code=status.HTTP_400_BAD_REQUEST,
-                    detail="Cache file must be a .pkl file",
-                )
+            # All file types are allowed for cache upload
 
             content = await cache_file.read()
 
@@ -153,12 +149,7 @@ class DocumentService:
 
                 file_extension = Path(document.filename).suffix.lower()
 
-                if file_extension not in self.ALLOWED_EXTENSIONS:
-                    errors.append(
-                        f"{document.filename}: Invalid file type. "
-                        f"Allowed: {', '.join(self.ALLOWED_EXTENSIONS)}"
-                    )
-                    continue
+                # All file types are allowed
 
                 content = await document.read()
                 if len(content) > self.MAX_FILE_SIZE:
